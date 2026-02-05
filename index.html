@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Festival by Abdul Moez</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d3529 0%, #2b1e5c 30%, #5d2a7d 50%, #e67e25 70%, #ff6b6b 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(230, 126, 37, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(91, 44, 125, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(43, 30, 92, 0.2) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(43, 30, 92, 0.9), rgba(13, 53, 41, 0.9));
+            border-radius: 25px;
+            padding: 45px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(230, 126, 37, 0.3),
+                0 0 30px rgba(230, 126, 37, 0.1);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 3px;
+            background: linear-gradient(45deg, #e67e25, #ff6b6b, #5d2a7d, #2b1e5c);
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        .moon-stars {
+            position: absolute;
+            top: 35px;
+            right: 35px;
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+        
+        .lanterns {
+            position: absolute;
+            bottom: 35px;
+            left: 35px;
+            font-size: 2.2rem;
+            color: #ff6b6b;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #ff6b6b); }
+            to { filter: drop-shadow(0 0 20px #ff6b6b); }
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #e67e25, #ff6b6b, #5d2a7d) 1;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(to right, #ffd700, #ff6b6b, #e67e25);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        
+        .author {
+            font-size: 2rem;
+            color: #fff;
+            background: linear-gradient(90deg, transparent, rgba(230, 126, 37, 0.4), rgba(255, 107, 107, 0.4), transparent);
+            padding: 12px 40px;
+            display: inline-block;
+            border-radius: 30px;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sentences-container {
+            background: linear-gradient(145deg, rgba(91, 44, 125, 0.3), rgba(43, 30, 92, 0.3));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 35px 0;
+            border: 1px solid rgba(230, 126, 37, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                inset 0 0 20px rgba(0, 0, 0, 0.2),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .sentence {
+            font-size: 1.7rem;
+            line-height: 1.9;
+            margin-bottom: 28px;
+            padding: 15px 25px;
+            border-left: 6px solid;
+            border-image: linear-gradient(to bottom, #e67e25, #ff6b6b) 1;
+            position: relative;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .sentence:hover {
+            transform: translateX(15px);
+            background: linear-gradient(90deg, rgba(230, 126, 37, 0.15), rgba(91, 44, 125, 0.15));
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sentence-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e67e25, #ff6b6b);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 20px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(230, 126, 37, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, transparent, #e67e25, #ff6b6b, #5d2a7d, transparent) 1;
+            font-size: 1.4rem;
+            background: linear-gradient(to right, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 20s infinite linear;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        .eid-decorations {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .decoration-item {
+            font-size: 3.5rem;
+            animation: floatAndGlow 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes floatAndGlow {
+            0%, 100% { 
+                transform: translateY(0) scale(1); 
+                filter: drop-shadow(0 0 10px currentColor);
+            }
+            50% { 
+                transform: translateY(-20px) scale(1.2); 
+                filter: drop-shadow(0 0 20px currentColor);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+                margin: 15px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .sentence {
+                font-size: 1.4rem;
+                padding: 12px 18px;
+            }
+            
+            .sentence-number {
+                width: 35px;
+                height: 35px;
+                line-height: 35px;
+                font-size: 1.1rem;
+            }
+            
+            .moon-stars, .lanterns {
+                font-size: 2rem;
+            }
+            
+            .decoration-item {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <div class="moon-stars">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-star"></i>
+        </div>
+        
+        <div class="lanterns">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        
+        <header>
+            <h1>EID FESTIVAL</h1>
+            <div class="author">by Abdul Moez</div>
+        </header>
+        
+        <div class="sentences-container">
+            <div class="sentence">
+                <span class="sentence-number">1</span>
+                Eid is a happy Muslim festival with two celebrations every year.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">2</span>
+                On Eid al-Adha, people sacrifice a cow or sheep for Qurbani.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">3</span>
+                They put the meat in bags and share it with family and poor people.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">4</span>
+                People visit each other's homes and celebrate together.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">5</span>
+                They prepare beautiful tables with fruits, dried fruits, and cakes.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">6</span>
+                My favorite dried fruit is almonds, which we eat during Eid.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">7</span>
+                Children love Eid because guests give them money as gifts.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">8</span>
+                They buy games and toys with the Eid money they receive.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">9</span>
+                People wear new traditional clothes called Perahan Tunban.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">10</span>
+                Children play with air guns at night, like on New Year's Eve.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">11</span>
+                Both Eids start with special prayers in the mosque together.
+            </div>
+            
+            <div class="sentence">
+                <span class="sentence-number">12</span>
+                Eid is a time for sharing happiness with everyone in the community.
+            </div>
+        </div>
+        
+        <div class="eid-decorations">
+            <div class="decoration-item" style="color: #ffd700;">🌙</div>
+            <div class="decoration-item" style="color: #ff6b6b;">⭐</div>
+            <div class="decoration-item" style="color: #e67e25;">🕌</div>
+            <div class="decoration-item" style="color: #5d2a7d;">✨</div>
+        </div>
+        
+        <div class="footer-note">
+            Eid Mubarak! May this festival bring joy and peace to everyone.
+        </div>
+    </div>
+
+    <script>
+        // Create floating decorative elements with new colors
+        const floatingContainer = document.getElementById('floatingElements');
+        const eidSymbols = ['🌙', '⭐', '🕌', '✨', '🥮', '🎁', '🌠', '🕋', '💫', '🎆'];
+        const colors = ['#ffd700', '#ff6b6b', '#e67e25', '#5d2a7d', '#2b1e5c', '#0d3529'];
+        
+        for (let i = 0; i < 35; i++) {
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            element.innerHTML = eidSymbols[Math.floor(Math.random() * eidSymbols.length)];
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.animationDelay = `${Math.random() * 20}s`;
+            element.style.animationDuration = `${Math.random() * 10 + 15}s`;
+            element.style.fontSize = `${Math.random() * 25 + 15}px`;
+            element.style.opacity = Math.random() * 0.4 + 0.1;
+            element.style.color = colors[Math.floor(Math.random() * colors.length)];
+            floatingContainer.appendChild(element);
+        }
+        
+        // Add hover effect to sentences
+        const sentences = document.querySelectorAll('.sentence');
+        sentences.forEach(sentence => {
+            sentence.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 12px 25px rgba(0, 0, 0, 0.3)';
+                this.style.borderLeft = '6px solid #ffd700';
+            });
+            
+            sentence.addEventListener('mouseleave', function() {
+                this.style.boxShadow = 'none';
+                this.style.borderLeft = '6px solid';
+                this.style.borderImage = 'linear-gradient(to bottom, #e67e25, #ff6b6b) 1';
+            });
+        });
+        
+        // Add ripple effect when clicking on sentences
+        sentences.forEach(sentence => {
+            sentence.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                    pointer-events: none;
+                    animation: ripple 0.6s linear;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                from { transform: scale(0); opacity: 1; }
+                to { transform: scale(4); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
